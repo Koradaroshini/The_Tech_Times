@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= content_for(:title) || "The Tech Times" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= yield :head %>
+
+    <link rel="manifest" href="/manifest.json">
+    <link rel="icon" href="/icon.png" type="image/png">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icon.png">
+    <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body>
+  
+    <div id="container">
+	<div id="holder" class="clearfix">
+		<div id="logo">
+			<h1>The Tech Times</h1>
+	  </div>
+		<div id="navigation">
+			<ul>
+				<li><a href="/articles">HOME</a></li>
+				<li><a href="#">ABOUT US</a></li>
+				<li><a href="#">TECHNOLOGY SOLUTIONS</a></li>
+				<li><a href="#">PORTFOLIO</a></li>
+				<li><a href="#">CONTACT</a></li>
+				<li><a href="#">JOBS</a></li>
+			</ul>
+	    </div>
+		<div id="header"></div>
+		<div id="content">
+			<%= yield %>
+		</div>
+		<div id="news">
+	  </div>
+	</div>
+	<div id="footer">
+		<span id="copyright">Design by <a href="http://www.sitecreative.net" target="_blank" title="Opens link to SiteCreative.net in a New Window">Bitla</a></span>
+		
+	</div>
+</div>
+  </body>
+</html>
